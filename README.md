@@ -1,5 +1,7 @@
 # CareVision — Tooth Segmentation
 
+[Báo cáo (Word)](docs/Tooth_Segmentation_Report.docx) · [Slide thuyết trình (PowerPoint)](docs/Tooth_Segmentation_Slides.pptx)
+
 **Demo:** [Mở notebook trên Google Colab](https://colab.research.google.com/drive/1EvlCDI9rj_UeTa-J3JVHw3hdBUUSwIW5)
 
 Dự án thuộc **AIO Vietnam Conquer Warm-up**. Mục tiêu là phân đoạn vùng răng trên ảnh X-quang toàn cảnh và so sánh U-Net với các phương pháp xử lý ảnh dựa trên ngưỡng.
