@@ -4,6 +4,14 @@
 
 Dự án thuộc **AIO Vietnam Conquer Warm-up**. Mục tiêu là phân đoạn vùng răng trên ảnh X-quang toàn cảnh và so sánh U-Net với các phương pháp xử lý ảnh dựa trên ngưỡng.
 
+## Chạy thử với ảnh test
+
+1. [Tải 50 ảnh X-quang test trên Google Drive](https://drive.google.com/file/d/1e5J25nfPgZVJlwelSrdWXV7PxU5BDIK-/view?usp=drive_link) và giải nén `test_images.zip`.
+2. Mở notebook Colab ở trên. Kiểm tra đường dẫn đến checkpoint U-Net trong Drive của bạn rồi chạy ô demo.
+3. Nhấn **Choose Files** và chọn một ảnh JPG đã giải nén. Colab hiển thị ảnh gốc, mask dự đoán và ảnh chồng mask.
+
+File ZIP chỉ chứa ảnh đầu vào. Để tính Dice và IoU, bạn cần thêm mask tham chiếu từ bộ dữ liệu Mendeley.
+
 ## Dữ liệu và quy trình
 
 - **329 cặp ảnh–mask**. Train 230, validation 49, test 50.
