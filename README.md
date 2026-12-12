@@ -1,6 +1,6 @@
 # CareVision — Tooth Segmentation
 
-[Báo cáo (Word)](docs/Tooth_Segmentation_Report.docx) · [Slide thuyết trình (PowerPoint)](docs/Tooth_Segmentation_Slides.pptx)
+[Báo cáo (PDF)](docs/Tooth_Segmentation_Report.pdf) · [Báo cáo (Word)](docs/Tooth_Segmentation_Report.docx) · [Slide thuyết trình (PowerPoint)](docs/Tooth_Segmentation_Slides.pptx)
 
 **Demo:** [Mở notebook trên Google Colab](https://colab.research.google.com/drive/1EvlCDI9rj_UeTa-J3JVHw3hdBUUSwIW5)
 
