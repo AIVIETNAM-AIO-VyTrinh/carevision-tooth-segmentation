@@ -26,6 +26,8 @@ Dice và IoU đo độ chồng khớp giữa mask dự đoán và mask tham chi�
 
 ![Mask tham chiếu, mask dự đoán và overlay lỗi của ảnh test số 20 trong lần đánh giá ban đầu](test-case-20.png)
 
+**Nguồn ảnh X-quang và mask tham chiếu:** Chowdhury, A. S. M. Rayhan, Syed Ali Awsaf, Abidur Rahman và Md. Jamaner Rahaman (2026), [Dental Panoramic Radiography Dataset for Pixel level Semantic Segmentation of Teeth](https://doi.org/10.17632/jrz4nj82zv.1), Mendeley Data, phiên bản 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CareVision đã thay đổi kích thước ảnh và tạo overlay lỗi dự đoán.
+
 Ảnh test #20 ở lần đánh giá ban đầu. Xanh dương là vùng răng bỏ sót, đỏ là vùng nền tô nhầm. Trong bảng đối chiếu theo ca, Dice của ảnh này tăng từ 0.0183 lên 0.1745 và recall tăng từ 0.9% lên 9.8%. Phần lớn pixel răng vẫn bị bỏ sót sau lần đánh giá lại.
 
 ## Tái lập thí nghiệm
