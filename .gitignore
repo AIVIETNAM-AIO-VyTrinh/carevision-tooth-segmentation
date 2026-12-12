@@ -1,0 +1,12 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store
+.env
+data/
+datasets/
+Panoramic_Dental_Xray_Segmentation_Dataset/
+checkpoints/
+*.pt
+*.pth
+*.log

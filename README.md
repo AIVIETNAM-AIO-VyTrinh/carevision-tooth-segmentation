@@ -1,2 +1,37 @@
-# carevision-tooth-segmentation
-CareVision · AIO Vietnam Conquer Warm-up · Phân đoạn răng trên ảnh X-quang toàn cảnh
+# CareVision — Tooth Segmentation
+
+Dự án thuộc **AIO Vietnam Conquer Warm-up**. Mục tiêu là phân đoạn vùng răng trên ảnh X-quang toàn cảnh và so sánh U-Net với các phương pháp xử lý ảnh dựa trên ngưỡng.
+
+## Dữ liệu và quy trình
+
+- **329 cặp ảnh–mask**. Train 230, validation 49, test 50.
+- Mask nhị phân dùng giá trị **0** cho nền và **1** cho răng.
+- Ảnh và mask được resize về **320 × 512** pixel.
+- Baseline gồm Otsu và Otsu kết hợp morphology. Kernel **7 × 7** đạt Dice validation cao nhất trong các kích thước 3 × 3, 5 × 5 và 7 × 7 đã thử.
+- U-Net được thử với Binary Cross-Entropy (BCE) và BCE + Dice loss. Validation được dùng để khảo sát ngưỡng và checkpoint.
+
+## Kết quả trên cùng 50 ảnh test
+
+| Phương pháp | Mean Dice | Mean IoU |
+| --- | ---: | ---: |
+| Otsu | 0.3618 | 0.2220 |
+| Otsu + morphology 7 × 7 | 0.3712 | 0.2292 |
+| U-Net, bảng so sánh cuối | **0.7760** | **0.6436** |
+
+Dice và IoU đo độ chồng khớp giữa mask dự đoán và mask tham chiếu ở cấp pixel. Trong bảng so sánh cuối, U-Net cao hơn baseline cổ điển tốt nhất **0.4048 Dice** và **0.4144 IoU**.
+
+## Phân tích lỗi
+
+![Mask tham chiếu, mask dự đoán và overlay lỗi của ảnh test số 20 trong lần đánh giá ban đầu](test-case-20.png)
+
+Ảnh test #20 ở lần đánh giá ban đầu. Xanh dương là vùng răng bỏ sót, đỏ là vùng nền tô nhầm. Trong bảng đối chiếu theo ca, Dice của ảnh này tăng từ 0.0183 lên 0.1745 và recall tăng từ 0.9% lên 9.8%. Phần lớn pixel răng vẫn bị bỏ sót sau lần đánh giá lại.
+
+## Tái lập thí nghiệm
+
+Notebook gốc và checkpoint chưa có trong bộ tài liệu này. Dataset gồm các thư mục `images/` và `masks/` cùng tệp `_classes.csv`. Nguồn dữ liệu của dự án là [bộ ảnh X-quang toàn cảnh trên Mendeley Data](https://data.mendeley.com/datasets/jrz4nj82zv/1). Điều khoản sử dụng nằm trong tài liệu đi kèm dataset.
+
+Khi bổ sung notebook, ghi lại phiên bản thư viện, seed và danh sách cặp ảnh trong từng tập. Đối chiếu checkpoint dùng ở bảng test cuối (epoch 7 hoặc epoch 9) và xác minh cấu hình của hai mốc 0.6914/0.5414 và 0.7270/0.5850 trước khi gán điểm cho epoch cụ thể.
+
+## Nhóm
+
+CareVision • AIO Vietnam Conquer Warm-up
